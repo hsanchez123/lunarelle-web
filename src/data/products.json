@@ -1,0 +1,84 @@
+[
+  {
+    "id": "lumi-espiritu-lunar",
+    "name": "Lumi, el espíritu lunar",
+    "category": "Colección Lunar",
+    "price": 34.90,
+    "shortDescription": "Un pequeño guardián tejido en hilos de algodón orgánico crudo, portador de una suave estrella bordada en oro viejo.",
+    "fullDescription": "Lumi es un ser silencioso nacido del susurro de las noches despejadas. Ha sido creado pacientemente punto a punto para acompañar las noches de sueño de los más pequeños o añadir un toque místico y sereno a tu rincón favorito. Su rostro, minimalista y pacífico, invita a la calma y a la contemplación.",
+    "materials": [
+      "100% Algodón orgánico premium",
+      "Hilos de bordar metalizados dorados",
+      "Relleno hipoalergénico de fibra reciclada"
+    ],
+    "processDetails": "Tejido minuciosamente a mano mediante técnica circular japonesa en espiral continua. Los detalles del rostro y la estrella de su pecho están bordados individualmente, haciendo que cada Lumi posea un carácter único.",
+    "images": [
+      "/images/lumi-main.jpg",
+      "/images/lumi-detail.jpg"
+    ],
+    "isFeatured": true,
+    "whatsappMessage": "Hola Lunarelle, me he enamorado de Lumi, el espíritu lunar. ¿Podrían contarme más detalles sobre cómo puedo adoptarlo?"
+  },
+  {
+    "id": "nesta-guardian-bosque",
+    "name": "Nesta, el guardián del bosque",
+    "category": "Criaturas Sagradas",
+    "price": 38.00,
+    "shortDescription": "Sereno compañero de tonalidades musgo y tierra, adornado con una pequeña corona de hojas de roble tejidas.",
+    "fullDescription": "Nesta encarna la quietud y el misterio del follaje antiguo. Vestido en tonos verdes apagados y ocres naturales, este espíritu protector evoca el olor a tierra mojada y la paz del bosque. Ideal para quienes buscan un amuleto artesanal que inspire conexión con la naturaleza.",
+    "materials": [
+      "Lana merino virgen hilada a mano",
+      "Algodón peinado mercerizado",
+      "Ojos de seguridad certificados",
+      "Relleno de bambú ecológico"
+    ],
+    "processDetails": "Cada hoja de su corona se teje de forma independiente y se ensambla mediante costura oculta. Se utiliza lana merino seleccionada para darle una textura suave, rústica y sumamente reconfortante al tacto.",
+    "images": [
+      "/images/nesta-main.jpg",
+      "/images/nesta-detail.jpg"
+    ],
+    "isFeatured": true,
+    "whatsappMessage": "Hola Lunarelle, me interesa adoptar a Nesta, el guardián del bosque. Me encantaría saber su disponibilidad y tiempo de entrega."
+  },
+  {
+    "id": "sora-viajero-estrellas",
+    "name": "Sora, el viajero de las estrellas",
+    "category": "Colección Lunar",
+    "price": 42.50,
+    "shortDescription": "Un soñador del cosmos vestido con un gorro de astrónomo celestial y detalles cosidos con hilo de lino.",
+    "fullDescription": "Sora viaja por el firmamento recolectando constelaciones olvidadas. Lleva consigo un morralito de lino donde guarda pequeños deseos y luce un hermoso atuendo azul noche salpicado de sutiles motas brillantes que simulan un cielo estrellado. Es una obra de arte textil hecha para inspirar grandes travesías imaginarias.",
+    "materials": [
+      "Algodón mercerizado teñido con tintes naturales",
+      "Detalles en tela de lino rústico",
+      "Cascabel de latón antiguo en miniatura",
+      "Relleno hipoalergénico de alta resiliencia"
+    ],
+    "processDetails": "Su gorro astronómico incluye un delicado cascabel envejecido firmemente asegurado. El morral de lino es funcional y ha sido cosido a mano con puntadas visibles de estilo bohemio.",
+    "images": [
+      "/images/sora-main.jpg",
+      "/images/sora-detail.jpg"
+    ],
+    "isFeatured": false,
+    "whatsappMessage": "Hola Lunarelle, he visto a Sora, el viajero de las estrellas y me ha fascinado. ¿Podrían darme más información para realizar un pedido?"
+  },
+  {
+    "id": "milo-zorro-otono",
+    "name": "Milo, el zorro de otoño",
+    "category": "Criaturas Sagradas",
+    "price": 36.00,
+    "shortDescription": "Un zorro de mirada tierna y pacífica, abrigado con una bufanda mostaza tejida en punto santa clara.",
+    "fullDescription": "Milo representa la calidez del hogar durante la caída de las hojas. Con su bufanda de punto grueso y su color terracota suave, transmite una sensación inigualable de refugio y cobijo. Su postura sentada y equilibrada lo convierte en el compañero perfecto para reposar junto a tus libros preferidos.",
+    "materials": [
+      "Hilo de algodón de cabo grueso en tono terracota",
+      "Lana de alpaca suave para la bufanda",
+      "Relleno hipoalergénico suave"
+    ],
+    "processDetails": "Su cuerpo se teje con hilos de cabo grueso para aportar una estructura firme y duradera, mientras que la bufanda se teje a dos agujas utilizando lana de alpaca de la más alta calidad para una suavidad inigualable.",
+    "images": [
+      "/images/milo-main.jpg",
+      "/images/milo-detail.jpg"
+    ],
+    "isFeatured": true,
+    "whatsappMessage": "Hola Lunarelle, me ha encantado Milo, el zorro de otoño. Me gustaría consultar si tienen stock disponible o si se realiza bajo pedido."
+  }
+]
