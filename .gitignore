@@ -1,4 +1,4 @@
-# Logs
+# Depuración y logs de ejecutores de paquetes
 logs
 *.log
 npm-debug.log*
@@ -7,15 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Módulos de Node y artefactos de empaquetado/build
+node_modules/
+dist/
+dist-ssr/
 *.local
 
-# Editor directories and files
+# Configuración y cachés de editores e IDEs
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
@@ -23,5 +24,12 @@ dist-ssr
 *.sln
 *.sw?
 
-# Reference docs
+# Variables de entorno y llaves de acceso
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Documentación interna de referencia y materiales no públicos
 reference_docs/

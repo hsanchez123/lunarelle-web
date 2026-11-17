@@ -25,7 +25,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-neutral-warmWhite/80">
               <li>
                 <a href="#envios" className="hover:text-brand-coral transition-colors duration-200">
-                  Envíos en Lima
+                  Envíos en Lima Metropolitana
                 </a>
               </li>
               <li>

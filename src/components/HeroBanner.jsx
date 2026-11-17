@@ -1,4 +1,5 @@
-import heroImg from '../assets/hero.png';
+import { Link } from 'react-router-dom';
+import logoImg from '../assets/logo.png';
 
 export default function HeroBanner() {
   return (
@@ -26,18 +27,18 @@ export default function HeroBanner() {
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <a
-                href="#catalogo"
+              <Link
+                to="/catalogo"
                 className="font-accent text-sm font-semibold tracking-wider text-neutral-warmWhite bg-brand-coral hover:bg-brand-brown px-8 py-4 rounded-full text-center shadow-md shadow-brand-coral/10 hover:shadow-lg transition-all duration-300"
               >
-                Explorar catálogo
-              </a>
-              <a
-                href="#historia"
+                Explorar Catálogo Completo
+              </Link>
+              <Link
+                to="/#historia"
                 className="font-accent text-sm font-semibold tracking-wider text-brand-earth hover:text-brand-coral px-8 py-4 rounded-full text-center border border-brand-earth/30 hover:border-brand-coral transition-colors duration-300"
               >
                 Nuestra dedicación
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -51,9 +52,9 @@ export default function HeroBanner() {
               {/* Main image container */}
               <div className="w-[90%] h-[90%] bg-neutral-warmWhite rounded-[1.8rem] shadow-xl shadow-brand-brown/5 p-6 sm:p-10 flex items-center justify-center border border-neutral-lightGray/20 hover:scale-105 transition-transform duration-500">
                 <img 
-                  src={heroImg} 
+                  src={logoImg} 
                   className="w-auto h-auto max-w-[80%] max-h-[80%] object-contain" 
-                  alt="Detalle artesanal Lunarelle" 
+                  alt="Logo Lunarelle" 
                 />
               </div>
             </div>

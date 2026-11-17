@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,25 +10,25 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a href="/" className="font-logo text-2xl sm:text-3xl text-brand-coral tracking-wide transition-opacity hover:opacity-90">
+            <Link to="/" className="font-logo text-2xl sm:text-3xl text-brand-coral tracking-wide transition-opacity hover:opacity-90">
               Lunarelle
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8 font-body text-sm font-medium">
-            <a href="#inicio" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
+            <Link to="/" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
               Inicio
-            </a>
-            <a href="#catalogo" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
-              Catálogo
-            </a>
-            <a href="#historia" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
+            </Link>
+            <Link to="/#historia" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
               Nuestra Historia
-            </a>
-            <a href="#contacto" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
+            </Link>
+            <Link to="/catalogo" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
+              Catálogo
+            </Link>
+            <Link to="/#contacto" className="text-brand-earth hover:text-brand-coral transition-colors duration-200">
               Contacto
-            </a>
+            </Link>
           </nav>
 
           {/* Contact Button / Highlighted CTA */}
@@ -69,34 +70,34 @@ export default function Header() {
       {/* Mobile Menu */}
       <div className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-neutral-warmWhite border-t border-neutral-lightGray/40`} id="mobile-menu">
         <div className="px-2 pt-2 pb-4 space-y-1 sm:px-3 font-body text-base font-medium">
-          <a
-            href="#inicio"
+          <Link
+            to="/"
             onClick={() => setIsOpen(false)}
             className="block px-3 py-2 rounded-md text-brand-earth hover:text-brand-coral hover:bg-neutral-lightGray/20 transition-colors"
           >
             Inicio
-          </a>
-          <a
-            href="#catalogo"
-            onClick={() => setIsOpen(false)}
-            className="block px-3 py-2 rounded-md text-brand-earth hover:text-brand-coral hover:bg-neutral-lightGray/20 transition-colors"
-          >
-            Catálogo
-          </a>
-          <a
-            href="#historia"
+          </Link>
+          <Link
+            to="/#historia"
             onClick={() => setIsOpen(false)}
             className="block px-3 py-2 rounded-md text-brand-earth hover:text-brand-coral hover:bg-neutral-lightGray/20 transition-colors"
           >
             Nuestra Historia
-          </a>
-          <a
-            href="#contacto"
+          </Link>
+          <Link
+            to="/catalogo"
+            onClick={() => setIsOpen(false)}
+            className="block px-3 py-2 rounded-md text-brand-earth hover:text-brand-coral hover:bg-neutral-lightGray/20 transition-colors"
+          >
+            Catálogo
+          </Link>
+          <Link
+            to="/#contacto"
             onClick={() => setIsOpen(false)}
             className="block px-3 py-2 rounded-md text-brand-earth hover:text-brand-coral hover:bg-neutral-lightGray/20 transition-colors"
           >
             Contacto
-          </a>
+          </Link>
           <div className="pt-4 pb-2 border-t border-neutral-lightGray/40 px-3">
             <a
               href="https://wa.me/51999999999?text=Hola%20Lunarelle,%20me%20gustaría%20saber%20más%20sobre%20tus%20amigurumis%20personalizados."
