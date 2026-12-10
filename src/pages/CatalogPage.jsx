@@ -2,6 +2,10 @@ import { useState } from 'react';
 import productsData from '../data/products.json';
 import ProductCard from '../components/ProductCard';
 
+function normalizeSearch(value) {
+  return value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 export default function CatalogPage({ onOpenDetails }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todos');
@@ -11,11 +15,11 @@ export default function CatalogPage({ onOpenDetails }) {
   const categories = ["Todos", "Amigurumis", "Colección Lunar", "Criaturas Sagradas", "Regalos", "Gatos", "Coleccionables"];
 
   // Filtering
+  const normalizedSearchTerm = normalizeSearch(searchTerm);
   const filteredProducts = productsData.filter((product) => {
     // Search Term matches name or description
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          product.shortDescription.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          product.fullDescription.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = [product.name, product.shortDescription, product.fullDescription]
+      .some((value) => normalizeSearch(value).includes(normalizedSearchTerm));
 
     // Category Filter mapping
     let matchesCategory = true;

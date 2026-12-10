@@ -100,7 +100,7 @@ export default function DetailModal({ product, onClose }) {
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-earth/60 backdrop-blur-md animate-fade-in transition-all duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-earth/60 backdrop-blur-md transition-all duration-300"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -108,7 +108,7 @@ export default function DetailModal({ product, onClose }) {
     >
       {/* Modal Content Box */}
       <div 
-        className="bg-neutral-warmWhite border border-neutral-lightGray/60 rounded-3xl max-w-4xl w-full max-h-[90vh] md:max-h-[85vh] overflow-hidden shadow-2xl relative flex flex-col md:flex-row transform scale-95 animate-scale-up"
+        className="bg-neutral-warmWhite border border-neutral-lightGray/60 rounded-3xl max-w-4xl w-full max-h-[90vh] md:max-h-[85vh] overflow-hidden shadow-2xl relative flex flex-col md:flex-row transform scale-95"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button - Top Right corner */}
