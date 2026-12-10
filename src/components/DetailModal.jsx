@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import WhatsAppButton from './WhatsAppButton';
 
 /**
@@ -75,126 +76,174 @@ const ModalProductPlaceholder = ({ id }) => {
  * @param {Function} props.onClose - Callback triggered to close the modal.
  */
 export default function DetailModal({ product, onClose }) {
-  // Prevent background scroll when the modal is active
-  useEffect(() => {
-    if (product) {
-      document.body.style.overflow = 'hidden';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [product]);
+  const dialogRef = useRef(null);
 
-  // Handle escape key closure
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
+  useLayoutEffect(() => {
+    if (!product) return;
+
+    const dialog = dialogRef.current;
+    const opener = document.activeElement;
+    const appRoot = document.getElementById('root');
+    const previousInert = appRoot.inert;
+    const previousOverflow = document.body.style.overflow;
+    const getFocusableElements = () => Array.from(dialog.querySelectorAll(
+      'a[href], button, input, select, textarea, [tabindex]'
+    )).filter((element) => element.tabIndex >= 0
+      && !element.matches(':disabled')
+      && !element.closest('[inert]')
+      && element.getClientRects().length > 0);
+
+    const focusFirst = () => (getFocusableElements()[0] || dialog).focus({ preventScroll: true });
+    focusFirst();
+    // The portal stays outside #root so the dialog itself remains interactive.
+    appRoot.inert = true;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
+      } else if (event.key === 'Tab') {
+        const focusableElements = getFocusableElements();
+        const first = focusableElements[0];
+        const last = focusableElements[focusableElements.length - 1];
+        if (!first) {
+          event.preventDefault();
+          dialog.focus();
+        } else if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === dialog)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+    const containFocus = (event) => {
+      if (!dialog.contains(event.target)) focusFirst();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('focusin', containFocus);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('focusin', containFocus);
+      appRoot.inert = previousInert;
+      document.body.style.overflow = previousOverflow;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [onClose, product]);
 
   if (!product) return null;
 
-  return (
+  return createPortal(
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-earth/60 backdrop-blur-md transition-all duration-300"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-brand-earth/60 backdrop-blur-md"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       {/* Modal Content Box */}
       <div 
-        className="bg-neutral-warmWhite border border-neutral-lightGray/60 rounded-3xl max-w-4xl w-full max-h-[90vh] md:max-h-[85vh] overflow-hidden shadow-2xl relative flex flex-col md:flex-row transform scale-95"
-        onClick={(e) => e.stopPropagation()}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        tabIndex={-1}
+        className="bg-neutral-warmWhite border border-neutral-lightGray/60 rounded-3xl max-w-4xl w-full max-h-[calc(100dvh-2rem)] overflow-hidden shadow-2xl relative flex flex-col"
       >
-        {/* Close Button - Top Right corner */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 bg-neutral-warmWhite/80 hover:bg-brand-coral hover:text-neutral-warmWhite text-brand-earth rounded-full transition-all duration-300 shadow-sm hover:rotate-90 focus:outline-none focus:ring-2 focus:ring-brand-coral/50"
-          aria-label="Cerrar detalles"
-        >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-
-        {/* Left Side: Visual Showcase */}
-        <div className="w-full md:w-[42%] p-6 md:p-8 bg-neutral-lightGray/10 flex flex-col justify-center">
-          <ModalProductPlaceholder id={product.id} />
+        {/* Close control remains visible while the product content scrolls. */}
+        <div className="flex justify-end shrink-0 p-3 pb-1">
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 bg-neutral-warmWhite hover:bg-brand-earth hover:text-neutral-warmWhite text-brand-earth rounded-full transition-colors shadow-sm"
+            aria-label="Cerrar detalles"
+          >
+            <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
-        {/* Right Side: Detailed Info with custom scrollbar */}
-        <div className="w-full md:w-[58%] p-6 md:p-8 flex flex-col justify-between overflow-y-auto max-h-[50vh] md:max-h-none border-t md:border-t-0 md:border-l border-neutral-lightGray/40">
-          <div className="space-y-6">
-            {/* Header section */}
-            <div>
-              <span className="font-accent text-xs font-bold tracking-wider text-brand-coral uppercase">
-                {product.category}
-              </span>
-              <div className="flex justify-between items-baseline gap-4 mt-1">
-                <h2 id="modal-title" className="font-heading text-2xl md:text-3xl font-semibold text-brand-earth">
-                  {product.name}
-                </h2>
-                <span className="font-heading text-xl md:text-2xl font-bold text-brand-earth whitespace-nowrap">
-                  S/ {product.price.toFixed(2)}
-                </span>
+        <div className="min-h-0 overflow-y-auto overscroll-contain">
+          <div className="flex flex-col md:flex-row">
+            {/* Left Side: Visual Showcase */}
+            <div className="w-full md:w-[42%] shrink-0 p-6 md:p-8 bg-neutral-lightGray/10 flex flex-col justify-center">
+              <ModalProductPlaceholder id={product.id} />
+            </div>
+
+            {/* Product details and CTA share the same scroll area on every screen size. */}
+            <div className="w-full md:w-[58%] min-w-0 p-6 md:p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-neutral-lightGray/40">
+              <div className="space-y-6">
+                {/* Header section */}
+                <div>
+                  <span className="font-accent text-xs font-bold tracking-wider text-brand-earth uppercase">
+                    {product.category}
+                  </span>
+                  <div className="flex flex-wrap justify-between items-baseline gap-4 mt-1">
+                    <h2 id="modal-title" className="font-heading text-2xl md:text-3xl font-semibold text-brand-earth">
+                      {product.name}
+                    </h2>
+                    <span className="font-heading text-xl md:text-2xl font-bold text-brand-earth whitespace-nowrap">
+                      S/ {product.price.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <div className="space-y-2">
+                  <h3 className="font-accent text-xs font-semibold uppercase tracking-wider text-brand-brown">
+                    Nuestra Historia
+                  </h3>
+                  <p className="font-body text-sm text-brand-brown leading-relaxed">
+                    {product.fullDescription}
+                  </p>
+                </div>
+
+                {/* Materials Checklist */}
+                <div className="space-y-3">
+                  <h3 className="font-accent text-xs font-semibold uppercase tracking-wider text-brand-brown">
+                    Materiales con Alma
+                  </h3>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-body text-brand-earth">
+                    {product.materials.map((material, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        <svg aria-hidden="true" className="w-4 h-4 text-brand-coral shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span>{material}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Process Details */}
+                <div className="space-y-2 pb-2">
+                  <h3 className="font-accent text-xs font-semibold uppercase tracking-wider text-brand-brown">
+                    El Proceso Artesanal
+                  </h3>
+                  <p className="font-body text-xs text-brand-brown leading-relaxed italic bg-neutral-lightGray/10 p-3 rounded-xl border-l-2 border-brand-coral/50">
+                    {product.processDetails}
+                  </p>
+                </div>
+              </div>
+
+              {/* Call to Action: WhatsApp Order button */}
+              <div className="pt-6 border-t border-neutral-lightGray/30 flex flex-col items-center gap-4">
+                <p className="text-[11px] font-body text-brand-brown leading-snug text-center sm:text-left max-w-[240px]">
+                  Cada pieza se confecciona individualmente. Haz clic para coordinar tu adopción personalizada.
+                </p>
+                <WhatsAppButton
+                  whatsappMessage={product.whatsappMessage}
+                  className="w-full"
+                />
               </div>
             </div>
-
-            {/* Description */}
-            <div className="space-y-2">
-              <h4 className="font-accent text-xs font-semibold uppercase tracking-wider text-brand-brown">
-                Nuestra Historia
-              </h4>
-              <p className="font-body text-sm text-brand-brown leading-relaxed">
-                {product.fullDescription}
-              </p>
-            </div>
-
-            {/* Materials Checklist */}
-            <div className="space-y-3">
-              <h4 className="font-accent text-xs font-semibold uppercase tracking-wider text-brand-brown">
-                Materiales con Alma
-              </h4>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-body text-brand-earth">
-                {product.materials.map((material, idx) => (
-                  <li key={idx} className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-brand-coral shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>{material}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Process Details */}
-            <div className="space-y-2 pb-2">
-              <h4 className="font-accent text-xs font-semibold uppercase tracking-wider text-brand-brown">
-                El Proceso Artesanal
-              </h4>
-              <p className="font-body text-xs text-brand-brown leading-relaxed italic bg-neutral-lightGray/10 p-3 rounded-xl border-l-2 border-brand-coral/50">
-                {product.processDetails}
-              </p>
-            </div>
-          </div>
-
-          {/* Call to Action: WhatsApp Order button */}
-          <div className="pt-6 border-t border-neutral-lightGray/30 flex flex-col sm:flex-row items-center gap-4 justify-between">
-            <p className="text-[11px] font-body text-brand-brown leading-snug text-center sm:text-left max-w-[240px]">
-              Cada pieza se confecciona individualmente. Haz clic para coordinar tu adopción personalizada.
-            </p>
-            <WhatsAppButton 
-              whatsappMessage={product.whatsappMessage} 
-              className="w-full sm:w-auto" 
-            />
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

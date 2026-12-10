@@ -12,12 +12,12 @@ export default function HeroBanner() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Text Content */}
           <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
-            <span className="inline-block font-accent text-xs sm:text-sm font-semibold tracking-widest text-brand-coral uppercase bg-brand-coral/10 px-4 py-1.5 rounded-full">
+            <span className="inline-block font-accent text-xs sm:text-sm font-semibold tracking-widest text-brand-earth uppercase bg-brand-coral/10 px-4 py-1.5 rounded-full">
               Tejido con el alma
             </span>
             
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-brand-earth font-normal leading-tight">
-              Detalles que cuentan <span className="italic text-brand-coral">historias</span>.
+              Detalles que cuentan <span className="italic text-brand-earth underline decoration-brand-coral decoration-2 underline-offset-4">historias</span>.
             </h1>
             
             <p className="font-body text-base sm:text-lg text-brand-brown leading-relaxed max-w-2xl mx-auto lg:mx-0">
@@ -29,13 +29,13 @@ export default function HeroBanner() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
               <Link
                 to="/catalogo"
-                className="font-accent text-sm font-semibold tracking-wider text-neutral-warmWhite bg-brand-coral hover:bg-brand-brown px-8 py-4 rounded-full text-center shadow-md shadow-brand-coral/10 hover:shadow-lg transition-all duration-300"
+                className="font-accent text-sm font-semibold tracking-wider text-neutral-warmWhite bg-brand-earth hover:bg-brand-brown px-8 py-4 rounded-full text-center shadow-md shadow-brand-coral/10 hover:shadow-lg transition-all duration-300"
               >
                 Explorar Catálogo Completo
               </Link>
               <Link
                 to="/#historia"
-                className="font-accent text-sm font-semibold tracking-wider text-brand-earth hover:text-brand-coral px-8 py-4 rounded-full text-center border border-brand-earth/30 hover:border-brand-coral transition-colors duration-300"
+                className="font-accent text-sm font-semibold tracking-wider text-brand-earth hover:text-brand-brown px-8 py-4 rounded-full text-center border border-brand-earth/30 hover:border-brand-coral transition-colors duration-300"
               >
                 Nuestra dedicación
               </Link>

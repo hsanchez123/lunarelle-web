@@ -62,12 +62,12 @@ export default function CatalogPage({ onOpenDetails }) {
   });
 
   return (
-    <main className="flex-grow py-12 sm:py-16 bg-neutral-warmWhite">
+    <main id="main-content" tabIndex={-1} className="flex-grow py-12 sm:py-16 bg-neutral-warmWhite">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto mb-12">
-          <span className="font-accent text-xs font-semibold tracking-wider text-brand-coral uppercase">
+          <span className="font-accent text-xs font-semibold tracking-wider text-brand-earth uppercase">
             Colección Completa
           </span>
           <h1 className="font-heading text-4xl sm:text-5xl text-brand-earth font-normal">
@@ -96,18 +96,18 @@ export default function CatalogPage({ onOpenDetails }) {
                 placeholder="Buscar por nombre o descripción..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-neutral-warmWhite border border-neutral-lightGray/60 rounded-xl font-body text-sm text-brand-earth placeholder-brand-earth/40 focus:outline-none focus:border-brand-coral focus:ring-1 focus:ring-brand-coral transition-colors"
+                className="w-full pl-11 pr-4 py-3 bg-neutral-warmWhite border border-brand-earth rounded-xl font-body text-sm text-brand-earth placeholder-brand-earth focus:border-brand-earth transition-colors"
               />
             </div>
 
             {/* Price Sorting */}
-            <div className="md:col-span-4 w-full md:w-auto min-w-[220px]">
+            <div className="md:col-span-4 w-full min-w-0">
               <label htmlFor="sort" className="sr-only">Ordenar por precio</label>
               <select
                 id="sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full px-4 py-3 bg-neutral-warmWhite border border-neutral-lightGray/60 rounded-xl font-body text-sm text-brand-earth focus:outline-none focus:border-brand-coral focus:ring-1 focus:ring-brand-coral transition-colors appearance-none cursor-pointer"
+                className="w-full pl-4 pr-10 py-3 bg-neutral-warmWhite border border-brand-earth rounded-xl font-body text-sm text-brand-earth focus:border-brand-earth transition-colors appearance-none cursor-pointer"
                 style={{
                   backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%237F6953' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>")`,
                   backgroundRepeat: 'no-repeat',
@@ -131,11 +131,13 @@ export default function CatalogPage({ onOpenDetails }) {
               {categories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
+                  aria-pressed={selectedCategory === cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`font-accent text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full border transition-all duration-200 cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-brand-coral text-neutral-warmWhite border-brand-coral shadow-sm shadow-brand-coral/10'
-                      : 'bg-neutral-warmWhite text-brand-earth border-neutral-lightGray/60 hover:border-brand-coral hover:text-brand-coral'
+                      ? 'bg-brand-earth text-neutral-warmWhite border-brand-earth shadow-sm shadow-brand-coral/10'
+                      : 'bg-neutral-warmWhite text-brand-earth border-neutral-lightGray/60 hover:border-brand-coral hover:text-brand-brown'
                   }`}
                 >
                   {cat}
@@ -146,6 +148,11 @@ export default function CatalogPage({ onOpenDetails }) {
         </div>
 
         {/* Product Grid / Results */}
+        <p role="status" aria-live="polite" aria-atomic="true" className="font-body text-sm text-brand-earth mb-6">
+          {sortedProducts.length > 0
+            ? `${sortedProducts.length} ${sortedProducts.length === 1 ? 'producto encontrado' : 'productos encontrados'}`
+            : 'No se encontraron productos. Intenta ajustar tus filtros.'}
+        </p>
         {sortedProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {sortedProducts.map((product) => (

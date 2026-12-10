@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -32,9 +32,11 @@ function ScrollToHash() {
 
 export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const closeDetails = useCallback(() => setSelectedProduct(null), []);
 
   return (
     <div className="min-h-screen bg-neutral-warmWhite text-brand-earth flex flex-col">
+      <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
       {/* Scroll manager */}
       <ScrollToHash />
 
@@ -46,7 +48,7 @@ export default function App() {
         <Route path="/" element={<Home onOpenDetails={setSelectedProduct} />} />
         <Route path="/catalogo" element={<CatalogPage onOpenDetails={setSelectedProduct} />} />
         <Route path="*" element={
-          <main className="flex-grow py-16 sm:py-20 px-4 text-center">
+          <main id="main-content" tabIndex={-1} className="flex-grow py-16 sm:py-20 px-4 text-center">
             <div className="max-w-2xl mx-auto space-y-6">
               <p className="font-accent text-sm text-brand-brown">404 · Página no encontrada</p>
               <h1 className="font-heading text-3xl sm:text-4xl">Este rincón aún no tiene una historia</h1>
@@ -54,8 +56,8 @@ export default function App() {
                 No encontramos la página que buscas. Puedes volver al inicio o descubrir un detalle tejido con cariño en nuestro catálogo.
               </p>
               <nav aria-label="Enlaces para continuar" className="flex flex-wrap justify-center gap-6 font-accent">
-                <Link to="/" className="underline underline-offset-4 hover:text-brand-coral transition-colors">Inicio</Link>
-                <Link to="/catalogo" className="underline underline-offset-4 hover:text-brand-coral transition-colors">Catálogo</Link>
+                <Link to="/" className="underline underline-offset-4 hover:text-brand-brown transition-colors">Inicio</Link>
+                <Link to="/catalogo" className="underline underline-offset-4 hover:text-brand-brown transition-colors">Catálogo</Link>
               </nav>
             </div>
           </main>
@@ -69,7 +71,7 @@ export default function App() {
       {selectedProduct && (
         <DetailModal 
           product={selectedProduct} 
-          onClose={() => setSelectedProduct(null)} 
+          onClose={closeDetails}
         />
       )}
     </div>

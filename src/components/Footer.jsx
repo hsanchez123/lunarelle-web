@@ -9,32 +9,32 @@ export default function Footer() {
             <span className="font-logo text-3xl tracking-wider text-neutral-warmWhite block">
               Lunarelle
             </span>
-            <p className="font-body text-sm text-neutral-warmWhite/80 leading-relaxed max-w-sm">
+            <p className="font-body text-sm text-neutral-warmWhite leading-relaxed max-w-sm">
               Pequeños detalles artesanales tejidos a mano para acompañar, regalar y conservar tus momentos más especiales. Creados con cariño, paciencia y dedicación.
             </p>
-            <p className="font-accent text-xs text-neutral-warmWhite/60 italic">
+            <p className="font-accent text-xs text-neutral-warmWhite italic">
               "Detalles que cuentan historias."
             </p>
           </div>
 
           {/* Core Values / Information Column */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="font-heading text-lg text-neutral-warmWhite/95 font-medium">
+            <h4 className="font-heading text-lg text-neutral-warmWhite font-medium">
               Políticas y Cuidados
             </h4>
-            <ul className="space-y-2 text-sm text-neutral-warmWhite/80">
+            <ul className="space-y-2 text-sm text-neutral-warmWhite">
               <li>
-                <a href="#envios" className="hover:text-brand-coral transition-colors duration-200">
+                <a href="#envios" className="hover:text-neutral-warmWhite hover:underline decoration-brand-coral underline-offset-4 transition-colors duration-200">
                   Envíos en Lima Metropolitana
                 </a>
               </li>
               <li>
-                <a href="#cuidados" className="hover:text-brand-coral transition-colors duration-200">
+                <a href="#cuidados" className="hover:text-neutral-warmWhite hover:underline decoration-brand-coral underline-offset-4 transition-colors duration-200">
                   Cuidado del Amigurumi
                 </a>
               </li>
               <li>
-                <a href="#terminos" className="hover:text-brand-coral transition-colors duration-200">
+                <a href="#terminos" className="hover:text-neutral-warmWhite hover:underline decoration-brand-coral underline-offset-4 transition-colors duration-200">
                   Términos y Cancelaciones
                 </a>
               </li>
@@ -43,10 +43,10 @@ export default function Footer() {
 
           {/* Social Links Column */}
           <div className="md:col-span-4 space-y-4">
-            <h4 className="font-heading text-lg text-neutral-warmWhite/95 font-medium">
+            <h4 className="font-heading text-lg text-neutral-warmWhite font-medium">
               Acompáñanos en Redes
             </h4>
-            <p className="text-sm text-neutral-warmWhite/80">
+            <p className="text-sm text-neutral-warmWhite">
               Sigue de cerca nuestro proceso creativo y las nuevas colecciones que tejemos para ti.
             </p>
             <div className="flex space-x-4 pt-1">
@@ -93,13 +93,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-center pt-8 text-xs text-neutral-warmWhite/60 space-y-4 sm:space-y-0">
+        <div className="flex flex-col sm:flex-row justify-between items-center pt-8 text-xs text-neutral-warmWhite space-y-4 sm:space-y-0">
           <p>
             &copy; {new Date().getFullYear()} Lunarelle. Todos los derechos reservados.
           </p>
           <p className="flex items-center space-x-1">
             <span>Hecho con gratitud y dedicación desde Lima, Perú</span>
-            <span className="text-brand-coral">♥</span>
+            <span aria-hidden="true" className="text-brand-coral">♥</span>
           </p>
         </div>
       </div>

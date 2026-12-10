@@ -77,14 +77,14 @@ export default function ProductCard({ product, onOpenDetails }) {
       <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
         <div className="space-y-2">
           <div className="flex justify-between items-start gap-2">
-            <span className="font-accent text-[10px] font-bold tracking-wider text-brand-coral uppercase">
+            <span className="font-accent text-[10px] font-bold tracking-wider text-brand-earth uppercase">
               {product.category}
             </span>
             <span className="font-heading text-lg font-medium text-brand-earth">
               S/ {product.price.toFixed(2)}
             </span>
           </div>
-          <h3 className="font-heading text-xl text-brand-earth group-hover:text-brand-coral transition-colors">
+          <h3 className="font-heading text-xl text-brand-earth group-hover:text-brand-brown transition-colors">
             {product.name}
           </h3>
           <p className="font-body text-xs text-brand-brown line-clamp-3 leading-relaxed">
@@ -94,8 +94,13 @@ export default function ProductCard({ product, onOpenDetails }) {
 
         {/* CTA Button */}
         <button
-          onClick={() => onOpenDetails && onOpenDetails(product)}
-          className="w-full mt-4 bg-brand-coral hover:bg-brand-brown text-neutral-warmWhite font-accent text-xs font-bold uppercase tracking-widest py-3 rounded-xl transition-all duration-300 shadow-md shadow-brand-coral/10 hover:shadow-lg"
+          type="button"
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            onOpenDetails?.(product);
+          }}
+          className="w-full mt-4 bg-brand-earth hover:bg-brand-brown text-neutral-warmWhite font-accent text-xs font-bold uppercase tracking-widest py-3 rounded-xl transition-all duration-300 shadow-md shadow-brand-coral/10 hover:shadow-lg"
         >
           Ver detalles
         </button>

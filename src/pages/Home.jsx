@@ -8,7 +8,7 @@ export default function Home({ onOpenDetails }) {
   const featuredProducts = productsData.filter(product => product.isFeatured).slice(0, 4);
 
   return (
-    <div className="flex-grow">
+    <main id="main-content" tabIndex={-1} className="flex-grow">
       {/* Hero Banner Section */}
       <div id="inicio">
         <HeroBanner />
@@ -18,7 +18,7 @@ export default function Home({ onOpenDetails }) {
       <section className="py-20 bg-neutral-warmWhite border-t border-neutral-lightGray/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-4 max-w-3xl mx-auto">
-            <span className="font-accent text-xs font-semibold tracking-wider text-brand-coral uppercase">
+            <span className="font-accent text-xs font-semibold tracking-wider text-brand-earth uppercase">
               Colección Destacada
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl text-brand-earth font-normal">
@@ -44,7 +44,7 @@ export default function Home({ onOpenDetails }) {
           <div className="flex justify-center mt-12">
             <Link
               to="/catalogo"
-              className="font-accent text-xs font-bold uppercase tracking-widest text-neutral-warmWhite bg-brand-coral hover:bg-brand-brown px-10 py-4.5 rounded-xl text-center shadow-md shadow-brand-coral/10 hover:shadow-lg transition-all duration-300"
+              className="font-accent text-xs font-bold uppercase tracking-widest text-neutral-warmWhite bg-brand-earth hover:bg-brand-brown px-10 py-4.5 rounded-xl text-center shadow-md shadow-brand-coral/10 hover:shadow-lg transition-all duration-300"
             >
               Ver todo el catálogo
             </Link>
@@ -56,7 +56,7 @@ export default function Home({ onOpenDetails }) {
       <section id="historia" className="py-16 sm:py-24 bg-neutral-lightGray/10 border-t border-b border-neutral-lightGray/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-4">
-            <span className="font-accent text-xs font-semibold tracking-wider text-brand-coral uppercase">Nuestra Alma</span>
+            <span className="font-accent text-xs font-semibold tracking-wider text-brand-earth uppercase">Nuestra Alma</span>
             <h2 className="font-heading text-3xl sm:text-4xl text-brand-earth font-normal">Creado a mano con gratitud y empatía</h2>
             <p className="font-body text-base text-brand-brown leading-relaxed">
               Nuestra filosofía radica en crear detalles hechos a mano que las personas quieran conservar y atesorar. 
@@ -73,7 +73,7 @@ export default function Home({ onOpenDetails }) {
               { name: 'Empatía', desc: 'Trato humano, paciente, respetuoso y cercano hacia cada persona.' }
             ].map((val, idx) => (
               <div key={idx} className="bg-neutral-warmWhite p-6 rounded-2xl border border-neutral-lightGray/40 text-center space-y-2 hover:shadow-md hover:border-brand-coral/20 transition-all duration-300">
-                <div className="w-8 h-8 rounded-full bg-brand-coral/10 text-brand-coral flex items-center justify-center mx-auto font-heading text-sm font-bold">
+                <div className="w-8 h-8 rounded-full bg-brand-coral/10 text-brand-earth flex items-center justify-center mx-auto font-heading text-sm font-bold">
                   {idx + 1}
                 </div>
                 <h3 className="font-heading text-lg font-medium text-brand-earth pt-2">{val.name}</h3>
@@ -88,7 +88,7 @@ export default function Home({ onOpenDetails }) {
       <section id="contacto" className="py-16 sm:py-24 bg-neutral-lightGray/25 border-b border-neutral-lightGray/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="text-center space-y-4 mb-12">
-            <span className="font-accent text-xs font-semibold tracking-wider text-brand-coral uppercase">Transparencia y Cuidado</span>
+            <span className="font-accent text-xs font-semibold tracking-wider text-brand-earth uppercase">Transparencia y Cuidado</span>
             <h2 className="font-heading text-3xl text-brand-earth font-normal">Cómo Adoptar un Detalle</h2>
             <p className="font-body text-sm text-brand-brown">
               Nos tomamos con mucha seriedad y paciencia la creación de cada pieza. Aquí te explicamos de manera amigable cómo funciona nuestro flujo y políticas de entrega.
@@ -98,7 +98,7 @@ export default function Home({ onOpenDetails }) {
           <div className="space-y-6">
             <div className="bg-neutral-warmWhite p-6 rounded-2xl border border-neutral-lightGray/40 space-y-3">
               <h3 className="font-heading text-lg text-brand-earth flex items-center space-x-2">
-                <span className="text-brand-coral">✦</span>
+                <span aria-hidden="true" className="text-brand-coral">✦</span>
                 <span>Flujo Comercial y Pagos</span>
               </h3>
               <p className="font-body text-sm text-brand-brown leading-relaxed">
@@ -111,7 +111,7 @@ export default function Home({ onOpenDetails }) {
 
             <div className="bg-neutral-warmWhite p-6 rounded-2xl border border-neutral-lightGray/40 space-y-3">
               <h3 className="font-heading text-lg text-brand-earth flex items-center space-x-2">
-                <span className="text-brand-coral">✦</span>
+                <span aria-hidden="true" className="text-brand-coral">✦</span>
                 <span>Políticas de Envío en Lima Metropolitana</span>
               </h3>
               <p className="font-body text-sm text-brand-brown leading-relaxed">
@@ -128,7 +128,7 @@ export default function Home({ onOpenDetails }) {
 
             <div className="bg-neutral-warmWhite p-6 rounded-2xl border border-neutral-lightGray/40 space-y-3">
               <h3 className="font-heading text-lg text-brand-earth flex items-center space-x-2">
-                <span className="text-brand-coral">✦</span>
+                <span aria-hidden="true" className="text-brand-coral">✦</span>
                 <span>Política de Cancelaciones</span>
               </h3>
               <p className="font-body text-sm text-brand-brown leading-relaxed">
@@ -139,6 +139,6 @@ export default function Home({ onOpenDetails }) {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

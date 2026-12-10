@@ -17,7 +17,7 @@ export default function WhatsAppButton({ whatsappMessage, className = "" }) {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 font-accent text-xs font-bold uppercase tracking-widest text-neutral-warmWhite bg-brand-coral hover:bg-brand-brown px-8 py-4 rounded-xl text-center transition-all duration-300 shadow-md shadow-brand-coral/10 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-coral/40 active:scale-[0.98] ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-accent text-xs font-bold uppercase tracking-widest text-neutral-warmWhite bg-brand-earth hover:bg-brand-brown px-8 py-4 rounded-xl text-center transition-all duration-300 shadow-md shadow-brand-coral/10 hover:shadow-lg active:scale-[0.98] ${className}`}
     >
       {/* WhatsApp Simple SVG Icon */}
       <svg 
